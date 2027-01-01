@@ -38,7 +38,7 @@ jobs:
         with:
           version: 11.10.0
       # pnpm 11 itself needs Node 22.13+, so install on 24 and test on the matrix version.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: pnpm
@@ -50,7 +50,7 @@ jobs:
         run: pnpm add -D "ioredis@$IOREDIS"
       - name: Check the package ships its type declarations
         run: npm pack --dry-run 2>&1 | grep -q 'types/index.d.ts'
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
       - name: Install redis-server from Ubuntu
